@@ -50,6 +50,126 @@ En la carpeta [`docs/`](./docs) encontrarás documentación real del proceso de 
 
 ---
 
+## 🖥️ Entorno recomendado: Linux
+
+> Este proyecto funciona mejor en **Linux**. Si usas Windows o macOS, la forma más sencilla de tener un entorno idéntico es levantar una máquina virtual con **Kubuntu** usando VirtualBox.
+
+### Paso 1 — Instalar VirtualBox + Kubuntu
+
+1. Descarga **VirtualBox** desde [virtualbox.org](https://www.virtualbox.org/wiki/Downloads) e instálalo en tu sistema operativo host.
+2. Descarga la ISO de **Kubuntu 24.04 LTS** desde [kubuntu.org/download](https://kubuntu.org/download/).
+3. Crea una nueva VM en VirtualBox:
+   - **RAM**: mínimo 8 GB recomendado (Kafka + Postgres + la app consumen memoria)
+   - **Disco**: mínimo 40 GB
+   - **CPU**: 2-4 cores
+4. Arranca la VM con la ISO y sigue el instalador de Kubuntu.
+
+---
+
+### Paso 2 — Instalar SDKMAN + Java 21 + Maven
+
+[SDKMAN](https://sdkman.io/) es el gestor de versiones de Java más cómodo para desarrollo. Permite tener múltiples versiones de Java y Maven y cambiar entre ellas con un solo comando.
+
+```bash
+# Instalar SDKMAN
+curl -s "https://get.sdkman.io" | bash
+source "$HOME/.sdkman/bin/sdkman-init.sh"
+
+# Instalar Java 21 (Temurin)
+sdk install java 21.0.3-tem
+
+# Instalar Maven
+sdk install maven 3.9.9
+
+# Verificar
+java -version
+mvn -version
+```
+
+---
+
+### Paso 3 — Instalar Docker Engine
+
+Sigue la guía oficial para Debian/Ubuntu: [docs.docker.com/engine/install/debian](https://docs.docker.com/engine/install/debian/)
+
+```bash
+# Eliminar versiones antiguas si las hubiera
+sudo apt-get remove docker docker-engine docker.io containerd runc
+
+# Instalar dependencias
+sudo apt-get update
+sudo apt-get install -y ca-certificates curl gnupg
+
+# Añadir la clave GPG oficial de Docker
+sudo install -m 0755 -d /etc/apt/keyrings
+curl -fsSL https://download.docker.com/linux/ubuntu/gpg | \
+  sudo gpg --dearmor -o /etc/apt/keyrings/docker.gpg
+sudo chmod a+r /etc/apt/keyrings/docker.gpg
+
+# Añadir el repositorio
+echo \
+  "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.gpg] \
+  https://download.docker.com/linux/ubuntu \
+  $(. /etc/os-release && echo "$VERSION_CODENAME") stable" | \
+  sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+
+# Instalar Docker Engine + Compose plugin
+sudo apt-get update
+sudo apt-get install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+
+# Añadir tu usuario al grupo docker (sin necesidad de sudo)
+sudo usermod -aG docker $USER
+newgrp docker
+
+# Verificar
+docker --version
+docker compose version
+```
+
+> ⚠️ **Nota**: Este proyecto usa `docker-compose` (v1 standalone). Si tu instalación solo tiene el plugin `docker compose` (v2), puedes usarlo igualmente — simplemente sustituye `docker-compose` por `docker compose` en los comandos.
+
+---
+
+### Paso 4 — Instalar IntelliJ IDEA Community
+
+IntelliJ IDEA Community Edition es gratuita y más que suficiente para trabajar con este proyecto.
+
+```bash
+# Con SDKMAN (forma más sencilla)
+sdk install idea
+
+# O descarga el .tar.gz desde:
+# https://www.jetbrains.com/idea/download/?section=linux
+# y extrae en /opt:
+# sudo tar -xzf ideaIC-*.tar.gz -C /opt/
+# /opt/idea-IC-*/bin/idea.sh
+```
+
+**Plugins recomendados** (instálalos desde `Settings > Plugins`):
+- **Lombok** — necesario para las anotaciones del proyecto
+- **SonarLint** — análisis de calidad en tiempo real
+- **Docker** — gestión de contenedores desde el IDE
+- **Kafka** — visualización de topics desde el IDE (opcional)
+
+---
+
+### Paso 5 — Clonar y arrancar
+
+```bash
+git clone https://github.com/miguelds/metricsprocessor-community.git
+cd metricsprocessor-community
+
+# Levantar toda la infraestructura
+docker-compose up -d
+
+# Ejecutar la aplicación
+./mvnw spring-boot:run
+```
+
+Abre http://localhost:9094/swagger-ui.html y ya tienes la API disponible. 🎉
+
+---
+
 ## 🚀 Quickstart
 
 Servicio de procesamiento de métricas basado en Spring Boot y Apache Kafka.
