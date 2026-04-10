@@ -1,0 +1,61 @@
+
+grpc:
+  server:
+    enabled: false
+    port: 0
+  client:
+    ANY:
+      address: 'static://localhost:9095'
+
+spring:
+
+  main:
+    allow-bean-definition-overriding: true
+
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.security.servlet.SecurityAutoConfiguration
+      - org.springframework.boot.autoconfigure.security.servlet.SecurityFilterAutoConfiguration
+      - org.springframework.boot.autoconfigure.security.oauth2.resource.servlet.OAuth2ResourceServerAutoConfiguration
+
+  kafka:
+    consumer:
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+      properties:
+        spring.deserializer.value.delegate.class: org.springframework.kafka.support.serializer.JsonDeserializer
+        spring.json.trusted.packages: "*"
+        spring.json.value.default.type: net.migueldiez.sensestack.metricsprocessor.shared.domain.event.MetricEvent
+
+  datasource:
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: none
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+security:
+  enabled: false
+
+logging:
+  level:
+    org.springframework.security: DEBUG
+    org.springframework.web: DEBUG
+    root: WARN
+
+keycloak:
+  auth-server-url: http://localhost:8083
+  realm: metrics-realm
+  resource: metrics-api
+  credentials:
+    secret: your-keycloak-client-secret-here
+  test-user:
+    username: miguel
+    password: your-test-user-password-here

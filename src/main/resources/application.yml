@@ -1,0 +1,84 @@
+spring:
+  application:
+    name: metricsprocessor
+
+  profiles:
+    active: dev
+    group:
+      docker: docker
+      local: dev
+    include: ${SPRING_PROFILES_INCLUDE:}
+
+  autoconfigure:
+    exclude: []
+
+
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: metricsprocessor-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+      properties:
+        spring.deserializer.value.delegate.class: org.springframework.kafka.support.serializer.JsonDeserializer
+        spring.json.trusted.packages: "*"
+        spring.json.value.default.type: net.migueldiez.sensestack.metricsprocessor.shared.domain.event.MetricEvent
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+    listener:
+      ack-mode: manual
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8083/realms/metrics-realm
+
+  datasource:
+    url: jdbc:postgresql://localhost:5232/metricsdb
+    username: metricsuser
+    password: metricspass
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: none   # Flyway controla el esquema
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+    show-sql: false
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+
+
+security:
+  jwt:
+    required: false   # 🔥 modo opcionalpara desarrollo sin autenticación
+
+metricsprocessor:
+  feature:
+    experimental: false
+  ingestion:
+    max-out-of-order-seconds: 3600
+
+
+server:
+  port: 9094
+
+grpc:
+  server:
+    port: 9095
+
+springdoc:
+  packages-to-scan: net.migueldiez.sensestack.metricsprocessor
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operationsSorter: method

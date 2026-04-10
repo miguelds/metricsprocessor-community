@@ -1,0 +1,27 @@
+meta {
+  name: test lmstudio
+  type: http
+  seq: 9
+}
+
+post {
+  url: http://192.168.1.116:1234/v1/chat/completions
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+      "model": "deepseek-r1-distill-qwen-14b",
+      "messages": [
+        { "role": "user", "content": "Hola, ¿estás funcionando?" }
+      ],
+      "max_tokens": 50
+    }
+  
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

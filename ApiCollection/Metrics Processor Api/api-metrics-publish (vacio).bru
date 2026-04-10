@@ -1,0 +1,23 @@
+meta {
+  name: api/metrics/publish (vacio)
+  type: http
+  seq: 7
+}
+
+post {
+  url: http://localhost:9094/api/metrics/publish
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "values": []
+  }
+  
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

@@ -1,0 +1,27 @@
+meta {
+  name: api/metrics/compute
+  type: http
+  seq: 1
+}
+
+post {
+  url: http://localhost:9094/api/metrics/compute
+  body: json
+  auth: inherit
+}
+
+headers {
+  Content-Type: application/json;charset=UTF-8
+}
+
+body:json {
+  {
+    "values": [10, 20, 30]
+  }
+  
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

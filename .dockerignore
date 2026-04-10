@@ -1,0 +1,43 @@
+# Directorios de compilación
+target/
+build/
+out/
+
+# IDEs
+.idea/
+.vscode/
+*.iml
+*.iws
+*.ipr
+
+# Logs
+*.log
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Git
+.git/
+.gitignore
+
+# Docker
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# Documentación
+docs/
+*.md
+!README.md
+
+# Tests y reportes
+*.exec
+surefire-reports/
+
+# API Collections
+ApiCollection/
+
+# Maven wrapper (ya se copia explícitamente)
+.mvn/wrapper/maven-wrapper.jar
+

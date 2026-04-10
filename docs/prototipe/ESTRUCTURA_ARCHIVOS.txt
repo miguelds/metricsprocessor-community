@@ -1,0 +1,19 @@
+src/
+├── main
+│   └── java
+│       └── com
+│           └── migueldiez
+│               └── sensestack
+│                   ├── application
+│                   ├── domain
+│                   ├── infrastructure
+│                   └── tests
+└── test
+    └── java
+        └── com
+            └── migueldiez
+                └── sensestack
+                    ├── {tests
+                    └── tests
+
+17 directories, 0 files

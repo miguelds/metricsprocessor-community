@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "Metrics Processor Api",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SenseStack Metrics Processor - Reporting & Services</title>
+    <link rel="stylesheet" href="assets/dashboard.css" />
+</head>
+<body>
+
+<div class="app" data-app>
+    <aside class="sidebar" aria-label="Menú de navegación">
+        <div class="sidebar__header">
+            <button class="hamburger" type="button" title="Colapsar/expandir menú" aria-label="Colapsar/expandir menú" data-sidebar-toggle>
+                ☰
+            </button>
+            <div class="brand">
+                <div class="brand__title">Metrics Processor</div>
+                <div class="brand__subtitle">Reporting & Service Directory</div>
+            </div>
+            <button class="hamburger" type="button" title="Abrir menú (móvil)" aria-label="Abrir/cerrar menú (móvil)" data-mobile-menu-toggle style="margin-left:auto; display:none;">
+                ≡
+            </button>
+        </div>
+
+        <div class="sidebar__content">
+            <div class="group">
+                <div class="group__title">Architecture & Quality Reports (local)</div>
+                <div class="nav" role="navigation">
+                    <button class="nav__item" type="button"
+                            data-item="jacoco" data-title="JaCoCo (Cobertura)" data-url="../target/site/jacoco/index.html">
+                        <div class="nav__itemTitle">JaCoCo</div>
+                        <div class="nav__itemDesc">Cobertura de tests (HTML)</div>
+                    </button>
+
+                    <button class="nav__item" type="button"
+                            data-item="archunit" data-title="ArchUnit (Arquitectura)" data-url="../target/archunit-report.txt">
+                        <div class="nav__itemTitle">ArchUnit</div>
+                        <div class="nav__itemDesc">Reglas de arquitectura (TXT)</div>
+                    </button>
+
+                    <button class="nav__item" type="button"
+                            data-item="spotbugs" data-title="SpotBugs (Análisis estático)" data-url="../target/site/spotbugs.html">
+                        <div class="nav__itemTitle">SpotBugs</div>
+                        <div class="nav__itemDesc">Bugs potenciales (HTML)</div>
+                    </button>
+
+                    <button class="nav__item" type="button"
+                            data-item="checkstyle" data-title="Checkstyle (Estilo)" data-url="../target/site/checkstyle.html">
+                        <div class="nav__itemTitle">Checkstyle</div>
+                        <div class="nav__itemDesc">Convenciones y formato (HTML)</div>
+                    </button>
+
+                    <button class="nav__item" type="button"
+                            data-item="cpd" data-title="CPD (Duplicación)" data-url="../target/site/cpd.html">
+                        <div class="nav__itemTitle">CPD</div>
+                        <div class="nav__itemDesc">Código duplicado (HTML)</div>
+                    </button>
+                </div>
+            </div>
+
+            <div class="group">
+                <div class="group__title">Servicios (Docker Compose)</div>
+                <div class="nav" role="navigation">
+                    <button class="nav__item" type="button"
+                            data-item="swagger" data-title="Swagger UI" data-url="http://localhost:9094/swagger-ui.html">
+                        <div class="nav__itemTitle">Swagger UI</div>
+                        <div class="nav__itemDesc">Documentación interactiva REST</div>
+                    </button>
+
+                    <button class="nav__item" type="button"
+                            data-item="api" data-title="Metrics Processor API" data-url="http://localhost:9094">
+                        <div class="nav__itemTitle">Metrics Processor API</div>
+                        <div class="nav__itemDesc">Backend principal</div>
+                    </button>
+
+                    <button class="nav__item" type="button"
+                            data-item="kafka-ui" data-title="Kafka UI" data-url="http://localhost:8081">
+                        <div class="nav__itemTitle">Kafka UI</div>
+                        <div class="nav__itemDesc">Monitorización de Kafka</div>
+                    </button>
+
+                    <button class="nav__item" type="button"
+                            data-item="keycloak" data-title="Keycloak" data-url="http://localhost:8083">
+                        <div class="nav__itemTitle">Keycloak</div>
+                        <div class="nav__itemDesc">IAM / Seguridad</div>
+                    </button>
+                </div>
+            </div>
+
+            <div class="hint">
+                <div><strong>Tip:</strong> genera los informes con <code>make local-reporting</code>.</div>
+                <div style="margin-top:6px;">
+                    Algunos servicios externos pueden bloquear el embebido en <code>iframe</code> (cabeceras <code>X-Frame-Options</code>/<code>CSP</code>).
+                    Si ocurre, usa <em>“Abrir en nueva pestaña”</em>.
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main">
+        <header class="topbar">
+            <div class="topbar__left">
+                <p class="currentTitle" data-current-title>—</p>
+                <p class="currentUrl" data-current-url>—</p>
+            </div>
+            <div class="topbar__actions">
+                <button class="btn" type="button" data-reload>Recargar</button>
+                <button class="btn btn--primary" type="button" data-open-new-tab>Abrir en nueva pestaña</button>
+            </div>
+        </header>
+
+        <section class="frameWrap" aria-label="Vista de informe/servicio">
+            <iframe class="frame" title="Contenido" data-frame src="about:blank"></iframe>
+
+            <div class="overlay" data-overlay>
+                <div class="overlay__card" role="dialog" aria-modal="true" aria-label="No se pudo cargar el contenido en el iframe">
+                    <p class="overlay__title">No se puede mostrar este recurso dentro del iframe</p>
+                    <p class="overlay__text">
+                        Es habitual que algunos servicios (o páginas) bloqueen el embebido en <code>iframe</code>.
+                        Puedes abrirlo directamente en una pestaña nueva.
+                    </p>
+                    <div class="overlay__actions">
+                        <button class="btn btn--primary" type="button" data-overlay-open>Abrir en nueva pestaña</button>
+                        <button class="btn" type="button" data-overlay-dismiss>Cerrar</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script src="assets/dashboard.js"></script>
+<script>
+    // En móvil, mostramos el botón de menú en la cabecera (sin depender de media queries en JS)
+    (function () {
+        const btn = document.querySelector('[data-mobile-menu-toggle]');
+        if (!btn) return;
+        const mq = window.matchMedia('(max-width: 980px)');
+        const apply = () => { btn.style.display = mq.matches ? 'inline-flex' : 'none'; };
+        apply();
+        mq.addEventListener('change', apply);
+    })();
+</script>
+</body>
+</html>

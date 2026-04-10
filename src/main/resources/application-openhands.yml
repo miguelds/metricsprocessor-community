@@ -1,0 +1,15 @@
+spring:
+  kafka:
+    bootstrap-servers: workstation.migueldiez.local:9093
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://workstation.migueldiez.local:8083/realms/metrics-realm
+
+  datasource:
+    url: jdbc:postgresql://workstation.migueldiez.local:5232/metricsdb
+
+keycloak:
+  auth-server-url: http://workstation.migueldiez.local:8083
